@@ -1,1 +1,44 @@
+---
+@import "minima";
 
+body {
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+}
+
+.site-header {
+  background-color: #252526;
+  border-top-color: #3c3c3c;
+  border-bottom-color: #3c3c3c;
+}
+
+.site-title,
+.site-title:visited,
+.site-nav .page-link {
+  color: #d4d4d4;
+}
+
+.site-footer {
+  background-color: #252526;
+  border-top-color: #3c3c3c;
+  color: #a0a0a0;
+}
+
+a,
+a:visited {
+  color: #4da6ff;
+}
+
+a:hover {
+  color: #80c0ff;
+}
+
+.post-title,
+.page-heading,
+.post-list-heading {
+  color: #e0e0e0;
+}
+
+.post-meta {
+  color: #8a8a8a;
+}
