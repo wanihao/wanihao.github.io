@@ -4,6 +4,5 @@ description: 基于 Jekyll 和 GitHub Pages
 baseurl: ""
 url: "https://wanihao.github.io"
 theme: minima
-skin: dark
 encoding: UTF-8
 ---
