@@ -1,35 +1,121 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <link type="application/atom+xml" rel="alternate" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
-</head>
-<body>
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    {% include build-chapter-nav.html %}
 
-{% assign cur = page.url | default: "/" %}
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav class="site-nav" aria-label="主导航">
-      <a href="{{ '/' | relative_url }}"{% if cur == "/" %} class="active"{% endif %}>Home</a>
-      <a href="{{ '/blog/' | relative_url }}"{% if cur contains "/blog" %} class="active"{% endif %}>Blog</a>
-      <a href="{{ '/about/' | relative_url }}"{% if cur contains "/about" %} class="active"{% endif %}>About</a>
-    </nav>
-  </div>
-</header>
+    {%- include head.html -%}
 
-{{ content }}
+    {% if site.baseurl_canonical %}
+      <link rel="canonical" href="{{site.baseurl_canonical}}{{page.url}}" />
+    {% endif %}
 
-<footer class="site-footer">
-  <div class="container footer-inner">
-    <p>{{ site.title }} · {{ site.description }}</p>
-    <p class="footer-meta">© 2026 wanihao · Jekyll + GitHub Pages</p>
-  </div>
-</footer>
+    {% if page.collection == "chapters" %}
+      {% if page_prev_chapter %}
+        <link rel="prev" href="{{site.baseurl}}{{page_prev_chapter.url}}" />
+      {% else %}
+        <link rel="prev" href="{{site.baseurl}}/index.html" />
+      {% endif %}
 
-</body>
+      {% if page_next_chapter %}
+        <link rel="next" href="{{site.baseurl}}{{page_next_chapter.url}}" />
+      {% endif %}
+    {% endif %}
+
+  </head>
+  <body>
+    <div class="book">
+      {{ chapter-nav }}
+
+      <div class="book-body">
+        <div class="book-header" role="navigation">
+          {% if site.github_edit.enabled %}
+            <a
+              href="{{ site.github_edit.base_url }}{{ page.path }}"
+              target="_blank"
+              title="Edit on GitHub"
+              class="github-edit-link">
+              <i class="fa fa-github"></i>
+            </a>
+          {% endif %}
+          <h1>
+            <a href="{{site.baseurl}}/index.html">{{ site.title | escape }}</a>
+          </h1>
+        </div>
+        <!-- .book-header -->
+
+        <div class="body-inner">
+          <div
+            class="page-wrapper"
+            tabindex="-1"
+            role="main">
+            <div class="page-inner {% if page.class %}{{ page.class }}{% endif %}">
+
+              {% include above-content.html %}
+
+              {{ content }}
+
+              {% include below-content.html %}
+
+            </div>
+            <!-- .page-inner -->
+          </div>
+          <!-- .page-wrapper -->
+        </div>
+        <!-- .body-inner -->
+        <div class="page-footer">
+          {% include footer-extra.html %}
+
+          {% if site.bottom_nav %}
+            <div class="bottom-nav">
+              {% for item in site.bottom_nav %}
+                {% unless forloop.first %}
+                  -
+                {% endunless %}
+                {% assign item_url = item.url %}
+                {% assign starts_with = item_url | slice: 0, 4 %}
+                {% if starts_with != "http" %}
+                  {% assign item_url = item_url | prepend: site.baseurl %}{% endif %}
+                <a href="{{ item_url }}">
+                  {{ item.label }}
+                </a>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if site.copyright %}
+            <div class="copyright">
+              {% assign latest_year = "now" | date: "%Y" %}
+              {% capture copyright_start_year %}
+                {{ site.copyright.start_year }}{% endcapture %}
+              {% if site.copyright.url %}
+                <a href="{{ site.baseurl }}{{ site.copyright.url }}">
+              {% endif %}
+              &copy;
+              {% if copyright_start_year and copyright_start_year != latest_year %}
+                {{ copyright_start_year }}-{% endif %}
+              {{ latest_year }}
+              {{ site.author }}
+              {% if site.copyright.url %}
+                </a>
+              {% endif %}
+            </div>
+          {% endif %}
+
+        </div>
+        <!-- .chapter-footer -->
+
+      </div>
+      <!-- .book-body -->
+    </div>
+    <!-- .book -->
+
+    {%- include footer.html -%}
+
+    <script>
+      // var gitbook = gitbook || [];
+      gitbook.push(function() {
+        gitbook.page.hasChanged({%- include gitbook-metadata.json.tpl -%});
+      });
+    </script>
+  </body>
 </html>

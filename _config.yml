@@ -1,18 +1,119 @@
-title: wanihao
-description: 个人站点 · 笔记与研究
-baseurl: ""
-url: "https://wanihao.github.io"
-encoding: UTF-8
-lang: zh-CN
+title: 八字命理信息计算与表象描述
+longtitle: 八字命理信息计算与表象描述
+author: wanihao
+email: ""
+description: >
+  八字命理系统课程：从基础认知到高级思想，再到实际验证。
 
-plugins:
-  - jekyll-feed
+# If baseurl_canonical is set,
+# a <link rel="canonical"> tag will be added to the head of each page.
+baseurl_canonical: https://wanihao.github.io
 
-collections:
-  posts:
-    output: true
-    permalink: /blog/:year/:month/:day/:title/
+copyright:
+  start_year: 2026
+  url: /book.html
+
+favicon_path: assets/gitbook/images/favicon.ico
+
+#
+# Navigation menus
+#
+
+bookcrumbs:
+  book_url: /book.html
+  contents_url: /contents.html
+  book_icon: assets/gitbook/images/apple-touch-icon-precomposed-152.png
+
+sidebar_nav_top:
+- label: 首页
+  url: /index.html
+- label: 全书目录
+  url: /contents.html
+
+sidebar_nav_bottom:
+- label: 第一篇　初识命理
+  url: /part-1.html
+- label: 第二篇　中级命理
+  url: /part-2.html
+- label: 第三篇　高级命理
+  url: /part-3.html
+- label: 第四篇　实践篇
+  url: /part-4.html
+
+bottom_nav:
+- label: 首页
+  url: /index.html
+- label: 全书目录
+  url: /contents.html
+- label: GitHub
+  url: https://github.com/wanihao/wanihao.github.io
+
+
+in_chapter_toc:
+  enabled: true
+  h_min: 2
+  h_max: 3
+
+sidebar_toc:
+  enabled: false
+  h_min: 2
+  h_max: 3
+
+#
+# End navigation menus
+#
+
+github_edit:
+  enabled: true
+  base_url: https://github.com/wanihao/wanihao.github.io/edit/main/
+
+# 暗色主题样式
+extra_css:
+  - assets/css/dark.css
+
+# Chapters can be hidden from navigation by adding ".draft" to the index at the start of their filename.
+show_drafts_in_dev: false
 
 exclude:
-  - README.md
-  - vendor
+  - _drafts
+  - tmp
+  - _build_pages.ps1
+
+page_width: 800px
+
+destination: ./_site
+incremental: false
+regenerate: true
+
+plugins:
+  - jekyll-readme-index
+
+collections:
+  chapters:
+    output: true
+  pages:
+    output: true
+    permalink: /:slug:output_ext
+
+
+defaults:
+  -
+    scope:
+      path: ""
+      type: "chapters"
+    values:
+      layout: "chapter"
+      permalink: /:slug:output_ext
+
+markdown:         kramdown
+kramdown:
+  auto_ids:               true
+  input:                  GFM
+  math_engine:            mathjax
+  smart_quotes:           lsquo,rsquo,ldquo,rdquo
+  toc_levels:             1..6
+  syntax_highlighter:     rouge
+  syntax_highlighter_opts:
+    guess_lang:           true
+syntax_highlighter_style: colorful
+markdown_ext:     markdown,mkdown,mkdn,mkd,md
