@@ -4,6 +4,6 @@ title: 我的博客
 description: 基于 Jekyll 和 GitHub Pages
 baseurl: ""
 url: "https://wanihao.github.io"
-theme: minima
+theme: jekyll-theme-midnight
 encoding: UTF-8
 
