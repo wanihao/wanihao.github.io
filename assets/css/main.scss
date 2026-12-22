@@ -42,3 +42,22 @@ a:hover {
 .post-meta {
   color: #8a8a8a;
 }
+
+.post-list li {
+  transition: background-color 0.2s ease;
+}
+
+.post-list li:hover {
+  background-color: #2a2a2b;
+}
+
+pre {
+  background-color: #2d2d2d;
+  border: 1px solid #3c3c3c;
+  color: #e0e0e0;
+  padding: 0.6em 1em;
+}
+
+code {
+  color: #9cdcfe;
+}
