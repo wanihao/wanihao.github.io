@@ -1,6 +1,8 @@
+---
 title: 我的博客
 description: 基于 Jekyll 和 GitHub Pages
 baseurl: ""
 url: "https://wanihao.github.io"
 theme: minima
 encoding: UTF-8
+---
