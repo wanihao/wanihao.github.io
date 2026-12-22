@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link type="application/atom+xml" rel="alternate" href="{{ '/feed.xml' | relative_url }}" title="{{ site.title }}">
+</head>
+<body>
+
+{% assign cur = page.url | default: "/" %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="{{ '/' | relative_url }}"{% if cur == "/" %} class="active"{% endif %}>Home</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if cur contains "/blog" %} class="active"{% endif %}>Blog</a>
+      <a href="{{ '/about/' | relative_url }}"{% if cur contains "/about" %} class="active"{% endif %}>About</a>
+    </nav>
+  </div>
+</header>
+
+{{ content }}
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>{{ site.title }} · {{ site.description }}</p>
+    <p class="footer-meta">© 2026 wanihao · Jekyll + GitHub Pages</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<main class="article-main">
+  <div class="container container-narrow">
+    <p class="breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/blog/' | relative_url }}">Blog</a> / {{ page.title }}</p>
+
+    <header class="article-header">
+      <p class="eyebrow">POST</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.subtitle %}<p class="article-sub">{{ page.subtitle }}</p>{% endif %}
+      <div class="article-meta">
+        <span>wanihao</span>
+        <span>{{ page.date | date: '%Y-%m-%d' }}</span>
+      </div>
+    </header>
+
+    <article class="article-body">
+      {{ content }}
+    </article>
+  </div>
+</main>

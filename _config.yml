@@ -1,7 +1,18 @@
-title: 我的博客
-description: 基于 Jekyll 和 GitHub Pages
+title: wanihao
+description: 个人站点 · 笔记与研究
 baseurl: ""
 url: "https://wanihao.github.io"
-theme: minima
 encoding: UTF-8
+lang: zh-CN
 
+plugins:
+  - jekyll-feed
+
+collections:
+  posts:
+    output: true
+    permalink: /blog/:year/:month/:day/:title/
+
+exclude:
+  - README.md
+  - vendor
