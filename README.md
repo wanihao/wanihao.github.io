@@ -4,6 +4,10 @@ title: 首页
 permalink: /
 ---
 
+![乾坤之道](/assets/gitbook/images/k002.png)
+
+
+
 # 八字命理信息计算与表象描述
 
 八字命理系统课程：从基础认知到高级思想，再到实际验证。
