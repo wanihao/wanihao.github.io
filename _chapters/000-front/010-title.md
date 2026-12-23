@@ -4,7 +4,7 @@ title: 八字命理信息计算与表象描述
 abstract: 八字命理系统课程：从基础认知到高级思想，再到实际验证。
 ---
 
-![乾坤之道](/assets/gitbook/images/k001.png)
+![乾坤之道](/assets/gitbook/images/k002.png)
 
 作者：wanihao
 
